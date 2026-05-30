@@ -3,14 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>StarsLegenda — Telegram Stars | Покупка звёзд</title>
+    <title>StarsLegenda — Telegram Stars</title>
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/ROBUX_2014_Logo.svg/3840px-ROBUX_2014_Logo.svg.png">
     
     <style>
         * {
@@ -31,10 +28,7 @@
             --input-bg: #1e293b;
             --input-border: #334155;
             --shadow: 0 25px 35px -12px rgba(0,0,0,0.5);
-            --header-border: rgba(255, 215, 0, 0.25);
-            --badge-bg: rgba(255, 215, 0, 0.15);
             --btn-gradient: linear-gradient(95deg, #ffd700, #e6b800);
-            --btn-gradient-hover: linear-gradient(95deg, #ffed4a, #ffd700);
             --star-glow: 0 0 15px rgba(255, 215, 0, 0.5);
         }
 
@@ -46,39 +40,18 @@
             --text-secondary: #2c3e50;
             --border-color: rgba(255, 215, 0, 0.5);
             --accent: #e6b800;
-            --accent-hover: #ffd700;
             --input-bg: #ffffff;
             --input-border: #cbd5e1;
             --shadow: 0 25px 35px -12px rgba(0,0,0,0.15);
-            --header-border: rgba(230, 184, 0, 0.3);
-            --badge-bg: rgba(255, 215, 0, 0.1);
             --btn-gradient: linear-gradient(95deg, #e6b800, #cca300);
-            --btn-gradient-hover: linear-gradient(95deg, #ffd700, #e6b800);
         }
 
         body {
             background: radial-gradient(circle at 10% 20%, var(--bg-gradient-start), var(--bg-gradient-end));
             font-family: 'Inter', sans-serif;
             color: var(--text-primary);
-            line-height: 1.4;
             transition: background 0.3s ease, color 0.2s ease;
             min-height: 100vh;
-        }
-
-        body::before {
-            content: "";
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: repeating-radial-gradient(circle at 20% 30%, rgba(255,255,255,0.02) 0px, rgba(0,0,0,0.02) 2px);
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        body.light::before {
-            display: none;
         }
 
         .container {
@@ -96,7 +69,7 @@
             flex-wrap: wrap;
             gap: 1rem;
             margin-bottom: 3rem;
-            border-bottom: 1px solid var(--header-border);
+            border-bottom: 1px solid var(--border-color);
             padding-bottom: 1.5rem;
         }
 
@@ -136,7 +109,7 @@
         }
 
         .badge {
-            background: var(--badge-bg);
+            background: rgba(255, 215, 0, 0.15);
             backdrop-filter: blur(8px);
             padding: 0.5rem 1.2rem;
             border-radius: 40px;
@@ -155,13 +128,6 @@
             font-size: 1.2rem;
             color: var(--accent);
             transition: 0.2s;
-            backdrop-filter: blur(4px);
-        }
-
-        .theme-toggle:hover {
-            transform: scale(1.05);
-            background: var(--accent);
-            color: white;
         }
 
         .hero {
@@ -177,12 +143,6 @@
             background-clip: text;
             color: transparent;
             margin-bottom: 1rem;
-            letter-spacing: -1px;
-        }
-
-        .hero h1 i {
-            color: var(--accent);
-            text-shadow: var(--star-glow);
         }
 
         .hero p {
@@ -190,6 +150,70 @@
             color: var(--text-secondary);
             max-width: 600px;
             margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 2rem 0 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--accent);
+        }
+
+        .packs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pack-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .pack-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .pack-stars {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .pack-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .pack-old {
+            font-size: 0.8rem;
+            text-decoration: line-through;
+            color: var(--text-secondary);
+        }
+
+        .pack-badge {
+            background: var(--accent);
+            color: #1a2a3a;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 0.5rem;
         }
 
         .main-donate {
@@ -201,44 +225,30 @@
             background: var(--card-bg);
             backdrop-filter: blur(12px);
             border-radius: 2rem;
-            padding: 2.5rem;
+            padding: 2rem;
             border: 1px solid var(--border-color);
             box-shadow: var(--shadow);
-            transition: all 0.3s ease;
         }
 
         .donate-title {
-            font-size: 1.8rem;
+            font-size: 1.5rem;
             font-weight: 700;
             margin-bottom: 0.5rem;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             justify-content: center;
         }
 
         .donate-title i {
             color: var(--accent);
-            font-size: 2rem;
-            text-shadow: var(--star-glow);
         }
 
         .donate-sub {
             text-align: center;
             color: var(--text-secondary);
-            margin-bottom: 2rem;
-            font-size: 0.95rem;
-        }
-
-        .input-group {
-            margin-bottom: 1.8rem;
-        }
-
-        .input-group label {
-            display: block;
-            margin-bottom: 0.6rem;
-            font-weight: 600;
-            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+            font-size: 0.85rem;
         }
 
         .stars-input-wrapper {
@@ -248,31 +258,24 @@
             border: 1px solid var(--input-border);
             border-radius: 1.5rem;
             overflow: hidden;
-            transition: 0.2s;
-        }
-
-        .stars-input-wrapper:focus-within {
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
+            margin-bottom: 1rem;
         }
 
         .stars-input-wrapper span {
             padding: 0 1rem;
             font-weight: 700;
             color: var(--accent);
-            font-size: 1.2rem;
         }
 
         .stars-input-wrapper input {
             flex: 1;
-            padding: 1rem 0.5rem 1rem 0;
+            padding: 1rem 0.5rem;
             background: transparent;
             border: none;
             color: var(--text-primary);
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 600;
             outline: none;
-            font-family: 'Space Grotesk', monospace;
         }
 
         .stars-input-wrapper input[type="number"] {
@@ -285,97 +288,95 @@
         }
 
         .price-preview {
-            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 170, 0, 0.1));
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 170, 0, 0.05));
             border-radius: 1.5rem;
-            padding: 1.2rem;
+            padding: 1rem;
             text-align: center;
-            margin-bottom: 1.8rem;
-            border: 1px solid var(--border-color);
-        }
-
-        .price-label {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.3rem;
+            margin: 1rem 0;
         }
 
         .price-value {
-            font-size: 2.5rem;
+            font-size: 2rem;
             font-weight: 800;
             color: var(--accent);
-            font-family: 'Space Grotesk', monospace;
-            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
         }
 
-        .price-value small {
-            font-size: 1rem;
-            font-weight: 500;
+        .promo-section {
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin: 1rem 0;
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .promo-input {
+            flex: 2;
+            padding: 0.8rem;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 1rem;
+            color: var(--text-primary);
+        }
+
+        .promo-btn {
+            background: var(--btn-gradient);
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #1a2a3a;
         }
 
         .btn-donate-main {
             background: var(--btn-gradient);
             border: none;
             width: 100%;
-            padding: 1.2rem;
+            padding: 1rem;
             border-radius: 60px;
             font-weight: 800;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: #1a2a3a;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 0.8rem;
-            transition: 0.2s;
             cursor: pointer;
-            font-family: inherit;
-            margin-bottom: 1rem;
-        }
-
-        .btn-donate-main:hover {
-            background: var(--btn-gradient-hover);
-            transform: scale(1.01);
+            margin-top: 1rem;
         }
 
         .info-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.8rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
         }
 
         .info-item {
             background: var(--card-bg);
             backdrop-filter: blur(8px);
             border-radius: 1.5rem;
-            padding: 1.5rem;
+            padding: 1.2rem;
             text-align: center;
             border: 1px solid var(--border-color);
-            transition: 0.2s;
         }
 
         .info-item i {
             font-size: 2rem;
             color: var(--accent);
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.5rem;
         }
 
         .info-item h4 {
             font-weight: 700;
-            margin-bottom: 0.4rem;
+            margin-bottom: 0.3rem;
         }
 
         .info-item p {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        footer {
-            text-align: center;
-            margin-top: 4rem;
             font-size: 0.8rem;
             color: var(--text-secondary);
-            border-top: 1px solid var(--border-color);
-            padding-top: 2rem;
         }
 
         .modal {
@@ -383,7 +384,7 @@
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background-color: rgba(0, 0, 0, 0.85);
+            background: rgba(0,0,0,0.9);
             backdrop-filter: blur(12px);
             z-index: 1000;
             justify-content: center;
@@ -392,24 +393,12 @@
 
         .modal-content {
             background: var(--card-bg);
-            backdrop-filter: blur(20px);
             border-radius: 2rem;
             max-width: 450px;
             width: 90%;
-            padding: 2rem 1.5rem;
-            border: 1px solid var(--accent);
+            padding: 2rem;
             text-align: center;
-            animation: fadeUp 0.3s ease;
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(30px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-
-        .modal-content h3 {
-            font-size: 1.6rem;
-            margin-bottom: 0.5rem;
+            border: 1px solid var(--accent);
         }
 
         .modal-stars {
@@ -420,13 +409,12 @@
 
         .modal-input {
             width: 100%;
-            padding: 0.9rem;
+            padding: 0.8rem;
             margin: 1rem 0;
             background: var(--input-bg);
             border: 1px solid var(--input-border);
-            border-radius: 1.5rem;
+            border-radius: 1rem;
             color: var(--text-primary);
-            font-size: 1rem;
         }
 
         .modal-buttons {
@@ -437,7 +425,7 @@
         }
 
         .modal-btn {
-            padding: 0.7rem 1.4rem;
+            padding: 0.7rem 1.5rem;
             border-radius: 2rem;
             border: none;
             font-weight: 600;
@@ -447,7 +435,6 @@
         .modal-btn.confirm {
             background: var(--accent);
             color: #1a2a3a;
-            font-weight: 700;
         }
 
         .modal-btn.cancel {
@@ -456,60 +443,37 @@
             color: var(--text-primary);
         }
 
-        .close-modal {
-            position: absolute;
-            top: 1rem;
-            right: 1.5rem;
-            font-size: 1.8rem;
-            cursor: pointer;
-            color: var(--text-secondary);
-        }
-
         .toast {
             position: fixed;
             bottom: 2rem;
             left: 50%;
-            transform: translateX(-50%) scale(0.9);
+            transform: translateX(-50%);
             background: var(--card-bg);
             backdrop-filter: blur(12px);
-            color: var(--accent);
             padding: 0.8rem 1.8rem;
             border-radius: 60px;
-            font-weight: 500;
             border-left: 4px solid var(--accent);
             z-index: 1100;
             opacity: 0;
             transition: 0.2s;
             pointer-events: none;
-            font-size: 0.9rem;
-            white-space: nowrap;
         }
 
-        @media (max-width: 640px) {
-            .container {
-                padding: 1rem 1.2rem 2rem;
-            }
-            .hero h1 {
-                font-size: 2rem;
-            }
-            .donate-card {
-                padding: 1.5rem;
-            }
-            .price-value {
-                font-size: 1.8rem;
-            }
-            .logo-text {
-                font-size: 1.5rem;
-            }
-            .badge {
-                font-size: 0.7rem;
-                padding: 0.3rem 0.8rem;
-            }
-            .toast {
-                white-space: normal;
-                max-width: 90%;
-                text-align: center;
-            }
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .hero h1 { font-size: 2rem; }
+            .packs-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+            .pack-card { padding: 1rem; }
+            .pack-stars { font-size: 1.5rem; }
         }
     </style>
 </head>
@@ -521,186 +485,175 @@
             <span class="logo-text">Stars<span>Legenda</span></span>
         </div>
         <div class="header-controls">
-            <div class="badge">
-                <i class="fas fa-bolt"></i> Мгновенная выдача
-            </div>
-            <button class="theme-toggle" id="themeToggleBtn">
-                <i class="fas fa-moon"></i>
-            </button>
+            <div class="badge"><i class="fas fa-bolt"></i> Мгновенная выдача</div>
+            <button class="theme-toggle" id="themeToggleBtn"><i class="fas fa-moon"></i></button>
         </div>
     </div>
 
     <div class="hero">
         <h1>Telegram Stars <i class="fas fa-star"></i></h1>
-        <p>Пополни баланс Telegram Stars моментально — выбери любую сумму</p>
+        <p>Пополни баланс Telegram Stars — выбери любую сумму</p>
     </div>
+
+    <div class="section-title"><i class="fas fa-gem"></i> <span>Популярные наборы</span></div>
+    <div class="packs-grid" id="packsGrid"></div>
 
     <div class="main-donate">
         <div class="donate-card">
-            <div class="donate-title">
-                <i class="fas fa-sliders-h"></i> <span>Укажи количество Stars</span>
-            </div>
-            <div class="donate-sub">
-                Минимальное количество — 25 Stars
-            </div>
+            <div class="donate-title"><i class="fas fa-sliders-h"></i> <span>Своя сумма</span></div>
+            <div class="donate-sub">Укажите любое количество от 25 Stars</div>
+            <div class="stars-input-wrapper"><span>⭐</span><input type="number" id="customStars" value="100" min="25" step="25"></div>
+            <div class="price-preview"><div class="price-value" id="customPrice">₽ 95</div><div>курс 1 Star ≈ 0.95 ₽</div></div>
             
-            <div class="input-group">
-                <label><i class="fas fa-star"></i> Количество Telegram Stars ⭐</label>
-                <div class="stars-input-wrapper">
-                    <span>⭐</span>
-                    <input type="number" id="starsAmount" value="100" min="25" step="25" placeholder="100">
-                </div>
+            <div class="promo-section">
+                <input type="text" id="promoCode" class="promo-input" placeholder="Промокод">
+                <button class="promo-btn" id="applyPromoBtn">Применить</button>
             </div>
-
-            <div class="price-preview">
-                <div class="price-label">💰 Стоимость к оплате</div>
-                <div class="price-value" id="totalPrice">₽ 95</div>
-                <div style="font-size:0.75rem; margin-top:6px;">курс 1 Star ≈ 0.95 ₽</div>
-            </div>
-
-            <button class="btn-donate-main" id="openDonateBtn">
-                <i class="fas fa-cart-shopping"></i> Приобрести Stars
-            </button>
+            <div id="promoMessage" style="font-size:0.75rem; text-align:center; margin-top:0.5rem;"></div>
+            
+            <button class="btn-donate-main" id="openDonateBtn"><i class="fas fa-cart-shopping"></i> Приобрести Stars</button>
         </div>
     </div>
 
     <div class="info-grid">
-        <div class="info-item">
-            <i class="fas fa-bolt"></i>
-            <h4>Мгновенно</h4>
-            <p>Stars приходят в течение 1-2 минут после оплаты</p>
-        </div>
-        <div class="info-item">
-            <i class="fas fa-lock"></i>
-            <h4>Безопасно</h4>
-            <p>SSL-шифрование и защита всех платежей</p>
-        </div>
-        <div class="info-item">
-            <i class="fas fa-exchange-alt"></i>
-            <h4>Любая сумма</h4>
-            <p>От 25 до 200 000 Stars — плати сколько нужно</p>
-        </div>
+        <div class="info-item"><i class="fas fa-bolt"></i><h4>Мгновенно</h4><p>1-2 минуты после оплаты</p></div>
+        <div class="info-item"><i class="fas fa-lock"></i><h4>Безопасно</h4><p>SSL защита платежей</p></div>
+        <div class="info-item"><i class="fas fa-headset"></i><h4>Поддержка</h4><p>Ответим в течение дня</p></div>
     </div>
 
     <footer>
-        <i class="far fa-registered"></i> StarsLegenda — неофициальный сервис пополнения Telegram Stars.
-        <br><span id="currentYear"></span>
+        <i class="far fa-registered"></i> StarsLegenda — сервис пополнения Telegram Stars.<br>
+        <span id="currentYear"></span>
     </footer>
 </div>
 
 <div id="donateModal" class="modal">
     <div class="modal-content">
-        <span class="close-modal" id="closeModalBtn">&times;</span>
-        <i class="fas fa-star" style="font-size: 2.5rem; color: #ffd700;"></i>
-        <h3>Подтверждение покупки</h3>
-        <p>Вы получите <strong class="modal-stars" id="modalStarsAmount">0 Stars</strong></p>
-        <label style="display: block; text-align: left;">🔑 Ваш Telegram ID или @username:</label>
-        <input type="text" id="telegramUsername" class="modal-input" placeholder="Пример: @durov или 123456789" autocomplete="off">
-        <button id="paymentButton" class="modal-btn confirm" style="width:100%; margin-top:0.3rem; background: linear-gradient(95deg,#ffd700,#e6b800); color:#1a2a3a;">
-            💳 Перейти к оплате
-        </button>
-        <div class="modal-buttons">
-            <button class="modal-btn cancel" id="cancelModalBtn">Отмена</button>
-        </div>
-        <p style="font-size: 0.7rem; margin-top: 1rem;">После успешной оплаты Stars поступят на указанный Telegram аккаунт.</p>
+        <i class="fas fa-star" style="font-size: 2rem; color: #ffd700;"></i>
+        <h3>Подтверждение</h3>
+        <p>Вы получите <strong id="modalStars" class="modal-stars">0 Stars</strong></p>
+        <input type="text" id="telegramUsername" class="modal-input" placeholder="Ваш Telegram ID или @username">
+        <button id="paymentButton" class="modal-btn confirm" style="width:100%; margin-bottom:0.5rem;">💳 Перейти к оплате</button>
+        <button class="modal-btn cancel" id="cancelModalBtn">Отмена</button>
     </div>
 </div>
 
 <div id="toastMsg" class="toast">✨ Готово!</div>
 
 <script>
-    // Элементы
-    const starsInput = document.getElementById('starsAmount');
-    const totalPriceSpan = document.getElementById('totalPrice');
-    const openDonateBtn = document.getElementById('openDonateBtn');
-    const modal = document.getElementById('donateModal');
-    const modalStarsAmount = document.getElementById('modalStarsAmount');
-    const telegramUsernameInput = document.getElementById('telegramUsername');
-    const paymentButton = document.getElementById('paymentButton');
-    const closeModalBtn = document.getElementById('closeModalBtn');
-    const cancelModalBtn = document.getElementById('cancelModalBtn');
-    const toast = document.getElementById('toastMsg');
-    const themeToggle = document.getElementById('themeToggleBtn');
-
-    // Чёрный список слов (запрещённые никнеймы)
-    const blacklist = [
-        'гитлер', 'hitler', 'нацист', 'nazi', 'фашист', 'fascist',
-        'хуй', 'пизда', 'бля', 'ебан', 'сука', 'pidor', 'хуесос',
-        'залупа', 'член', 'пидор', 'гандон', 'шлюха', 'whore',
-        'abuse', 'spam', 'bot'
+    // Реальные пакеты
+    const packs = [
+        { stars: 100, price: 95, old: 120 },
+        { stars: 250, price: 230, old: 300 },
+        { stars: 500, price: 450, old: 600 },
+        { stars: 1000, price: 900, old: 1200 },
+        { stars: 2500, price: 2200, old: 3000 },
+        { stars: 5000, price: 4300, old: 6000 }
     ];
 
-    function validateUsername(username) {
-        if (!username || username.trim().length < 2) {
-            return { valid: false, message: "❌ Введите корректный Telegram ID или @username (минимум 2 символа)" };
-        }
-        if (username.trim().length > 50) {
-            return { valid: false, message: "❌ Слишком длинный username (максимум 50 символов)" };
-        }
-        const lowerUsername = username.toLowerCase();
-        for (const badWord of blacklist) {
-            if (lowerUsername.includes(badWord)) {
-                return { valid: false, message: "❌ Username содержит недопустимые символы или слова. Пожалуйста, используйте ваш настоящий Telegram username." };
-            }
-        }
-        if (!/^[a-zA-Z0-9@_\-]+$/.test(username)) {
-            return { valid: false, message: "❌ Username может содержать только буквы, цифры, @, _ и -" };
-        }
-        return { valid: true, message: "" };
+    function renderPacks() {
+        const grid = document.getElementById('packsGrid');
+        if (!grid) return;
+        grid.innerHTML = packs.map(pack => {
+            const discount = Math.round((1 - pack.price / pack.old) * 100);
+            return `
+                <div class="pack-card" onclick="selectPack(${pack.stars}, ${pack.price})">
+                    <div class="pack-stars">⭐ ${pack.stars.toLocaleString()}</div>
+                    <div class="pack-price">₽ ${pack.price.toLocaleString()}</div>
+                    <div class="pack-old">₽ ${pack.old.toLocaleString()}</div>
+                    <div class="pack-badge">-${discount}%</div>
+                </div>
+            `;
+        }).join('');
     }
+
+    window.selectPack = function(stars, price) {
+        document.getElementById('customStars').value = stars;
+        updateCustomPrice();
+    };
 
     let currentStars = 100;
     let currentPrice = 95;
+    let discount = 1;
+    let promoApplied = false;
 
-    function updatePrice() {
-        let stars = parseInt(starsInput.value);
+    function updateCustomPrice() {
+        let stars = parseInt(document.getElementById('customStars').value);
         if (isNaN(stars) || stars < 25) stars = 25;
         if (stars > 200000) stars = 200000;
         currentStars = stars;
-        currentPrice = Math.floor(stars * 0.95);
-        totalPriceSpan.innerText = `₽ ${currentPrice.toLocaleString()}`;
-        starsInput.value = stars;
-        return { stars, price: currentPrice };
+        let price = Math.floor(stars * 0.95);
+        if (promoApplied) price = Math.floor(price * discount);
+        currentPrice = price;
+        document.getElementById('customPrice').innerHTML = `₽ ${currentPrice.toLocaleString()}`;
+        document.getElementById('customStars').value = stars;
     }
 
-    starsInput.addEventListener('input', updatePrice);
-    starsInput.addEventListener('change', updatePrice);
+    document.getElementById('customStars').addEventListener('input', () => {
+        if (promoApplied) {
+            promoApplied = false;
+            discount = 1;
+            document.getElementById('promoMessage').innerHTML = '';
+        }
+        updateCustomPrice();
+    });
 
-    function showToast(message, isError = false) {
-        toast.textContent = message;
-        toast.style.backgroundColor = isError ? 'rgba(180, 40, 60, 0.9)' : 'var(--card-bg)';
-        toast.style.borderLeftColor = isError ? '#f97316' : 'var(--accent)';
+    document.getElementById('applyPromoBtn').addEventListener('click', () => {
+        const promo = document.getElementById('promoCode').value.trim().toUpperCase();
+        if (promo === 'WELCOME25') {
+            discount = 0.75;
+            promoApplied = true;
+            updateCustomPrice();
+            document.getElementById('promoMessage').innerHTML = '<span style="color:#10b981;">✅ Скидка 25% активирована</span>';
+            showToast('Скидка 25% активирована!');
+        } else if (promo === 'STARS10') {
+            discount = 0.9;
+            promoApplied = true;
+            updateCustomPrice();
+            document.getElementById('promoMessage').innerHTML = '<span style="color:#10b981;">✅ Скидка 10% активирована</span>';
+            showToast('Скидка 10% активирована!');
+        } else if (promo !== '') {
+            document.getElementById('promoMessage').innerHTML = '<span style="color:#ef4444;">❌ Неверный промокод</span>';
+        }
+    });
+
+    function showToast(msg) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = msg;
         toast.style.opacity = '1';
-        toast.style.transform = 'translateX(-50%) scale(1)';
-        setTimeout(() => {
-            toast.style.opacity = '0';
-            toast.style.transform = 'translateX(-50%) scale(0.9)';
-        }, 4000);
+        setTimeout(() => { toast.style.opacity = '0'; }, 3000);
+    }
+
+    function validateUsername(username) {
+        if (!username || username.trim().length < 2) {
+            return { valid: false, message: "Введите корректный Telegram ID" };
+        }
+        const blocked = ['гитлер', 'hitler', 'нацист', 'хуй', 'пизда', 'бля', 'сука', 'пидор'];
+        const lower = username.toLowerCase();
+        for (const word of blocked) {
+            if (lower.includes(word)) {
+                return { valid: false, message: "Недопустимый username" };
+            }
+        }
+        return { valid: true };
     }
 
     function openModal() {
-        updatePrice();
-        modalStarsAmount.innerText = `${currentStars.toLocaleString()} Stars ⭐`;
-        const savedUsername = localStorage.getItem('telegram_username') || '';
-        telegramUsernameInput.value = savedUsername;
-        modal.style.display = 'flex';
+        updateCustomPrice();
+        document.getElementById('modalStars').innerHTML = `${currentStars.toLocaleString()} Stars ⭐`;
+        const saved = localStorage.getItem('telegram_username');
+        if (saved) document.getElementById('telegramUsername').value = saved;
+        document.getElementById('donateModal').style.display = 'flex';
     }
 
     function closeModal() {
-        modal.style.display = 'none';
+        document.getElementById('donateModal').style.display = 'none';
     }
 
     function redirectToDonationAlerts(username, stars, price) {
         let cleanUsername = username.trim();
-        if (cleanUsername.startsWith('@')) {
-            cleanUsername = cleanUsername.substring(1);
-        }
+        if (cleanUsername.startsWith('@')) cleanUsername = cleanUsername.substring(1);
         cleanUsername = cleanUsername.replace(/[^a-zA-Z0-9_]/g, '');
-        
-        if (!cleanUsername || cleanUsername.length < 2) {
-            showToast("❌ Некорректный username после очистки", true);
-            return false;
-        }
         
         const message = `Покупка ${stars} Telegram Stars для @${cleanUsername} | Сумма: ${price} руб.`;
         const encodedMessage = encodeURIComponent(message);
@@ -711,58 +664,45 @@
         return true;
     }
 
-    paymentButton.addEventListener('click', (e) => {
+    document.getElementById('paymentButton').addEventListener('click', (e) => {
         e.preventDefault();
-        
-        let username = telegramUsernameInput.value.trim();
-        
+        const username = document.getElementById('telegramUsername').value.trim();
         const validation = validateUsername(username);
         if (!validation.valid) {
-            showToast(validation.message, true);
+            showToast(`❌ ${validation.message}`);
             return;
         }
-        
-        if (username.toLowerCase().includes('гитлер') || username.toLowerCase().includes('hitler')) {
-            showToast("❌ Недопустимый username. Пожалуйста, используйте ваш настоящий Telegram ID.", true);
-            return;
-        }
-        
         redirectToDonationAlerts(username, currentStars, currentPrice);
-        showToast(`✅ Перенаправление на оплату ${currentStars} Stars для ${username}`, false);
-        setTimeout(() => closeModal(), 1000);
+        showToast(`✅ Перенаправление на оплату ${currentStars} Stars`);
+        setTimeout(() => closeModal(), 800);
     });
 
-    openDonateBtn.addEventListener('click', openModal);
-    closeModalBtn.addEventListener('click', closeModal);
-    cancelModalBtn.addEventListener('click', closeModal);
-    window.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.getElementById('openDonateBtn').addEventListener('click', openModal);
+    document.getElementById('cancelModalBtn').addEventListener('click', closeModal);
+    window.addEventListener('click', (e) => {
+        if (e.target === document.getElementById('donateModal')) closeModal();
+    });
 
+    // Тёмная/светлая тема
     function initTheme() {
-        const savedTheme = localStorage.getItem('stars_theme');
-        if (savedTheme === 'light') {
+        const saved = localStorage.getItem('stars_theme');
+        if (saved === 'light') {
             document.body.classList.add('light');
-            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-        } else {
-            document.body.classList.remove('light');
-            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+            document.getElementById('themeToggleBtn').innerHTML = '<i class="fas fa-sun"></i>';
         }
     }
-    
-    themeToggle.addEventListener('click', () => {
-        if (document.body.classList.contains('light')) {
-            document.body.classList.remove('light');
-            localStorage.setItem('stars_theme', 'dark');
-            themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-        } else {
-            document.body.classList.add('light');
-            localStorage.setItem('stars_theme', 'light');
-            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-        }
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        document.body.classList.toggle('light');
+        const isLight = document.body.classList.contains('light');
+        localStorage.setItem('stars_theme', isLight ? 'light' : 'dark');
+        const btn = document.getElementById('themeToggleBtn');
+        btn.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
     });
-    
-    initTheme();
+
+    renderPacks();
+    updateCustomPrice();
     document.getElementById('currentYear').innerHTML = `© ${new Date().getFullYear()} StarsLegenda`;
-    updatePrice();
+    initTheme();
 </script>
 </body>
 </html>
